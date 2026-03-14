@@ -1,0 +1,119 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-outfit: 'Outfit', sans-serif;
+  --font-inter: 'Inter', sans-serif;
+  
+  --color-primary-orange: #FF6A00;
+  --color-primary-orange-hover: #E65A00;
+  --color-navy-dark: #0A0F1D;
+  --color-navy: #0F172A;
+  --color-soft-gray: #F8FAFC;
+  --color-glass: rgba(255, 255, 255, 0.05);
+  --color-glass-dark: rgba(15, 23, 42, 0.6);
+}
+
+:root {
+  --primary-orange: #FF6A00;
+  --navy: #0F172A;
+  --navy-dark: #0A0F1D;
+  --soft-gray: #F8FAFC;
+  --bg-gradient: radial-gradient(at 0% 0%, var(--navy) 0, var(--navy-dark) 100%);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: #FFFFFF;
+  background-color: var(--navy-dark);
+  background-image: var(--bg-gradient);
+  background-attachment: fixed;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Custom Utilities for Premium Look */
+@layer utilities {
+  .glass {
+    @apply backdrop-blur-xl bg-white/5 border border-white/10 shadow-[0_8px_32px_0_rgba(15,23,42,0.37)];
+  }
+  
+  .glass-dark {
+    @apply backdrop-blur-xl bg-slate-900/60 border border-slate-700/50 shadow-2xl;
+  }
+  
+  .glass-panel {
+    @apply backdrop-blur-md bg-white/10 border border-white/20 rounded-2xl shadow-xl;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-white to-slate-400;
+  }
+  
+  .text-gradient-orange {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-[#FF6A00] to-orange-400;
+  }
+
+  .orange-gradient {
+    @apply bg-gradient-to-br from-[#FF6A00] to-orange-600 shadow-lg shadow-[#FF6A00]/30;
+  }
+
+  .mesh-bg {
+    background-image: var(--bg-gradient);
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-[#FF6A00]/20 hover:border-white/20;
+  }
+  
+  .glow-effect {
+    @apply shadow-[0_0_20px_rgba(255,106,0,0.5)];
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--navy-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-orange);
+}
+
+/* Float animation for hero elements */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Shimmer for skeleton loading */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Section separator glow line */
+.section-glow-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,106,0,0.3), transparent);
+}
